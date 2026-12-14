@@ -1,0 +1,16 @@
+manifestVersion: 1
+name: "@dougschaefer/openai-image"
+version: "2026.12.14.2"
+description: "OpenAI image generation and editing via OpenAI's GPT image models (defaults gpt-image-2.5-flare for generation, gpt-image-2.5-sunburst for edits) — text-to-image generation, image editing with reference images, free-form model selection with pass-through for newer models, per-model size and quality validation, GPT-Image-2.6 support, complexity/GIF/SVG output, markup-guided edits and moderation control, a listImageModels read of live shutdown dates, and lifecycle warnings and local refusal driven by the live shutdown_date with a built-in fallback table. Vault-based API key."
+license: MIT
+repository: https://github.com/dougschaefer6/swamp-openai-image
+additionalFiles:
+  - README.md
+  - LICENSE.txt
+labels:
+  - openai
+  - image
+  - ai
+  - generation
+models:
+  - openai/image.ts
