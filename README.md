@@ -18,6 +18,9 @@ swamp data artifacts with full version history.
 
 ## Prerequisites
 
+The extension calls OpenAI's billed image endpoints directly, so it needs a
+funded OpenAI account alongside a working swamp repository.
+
 - An OpenAI API account with credits
   ([platform.openai.com](https://platform.openai.com))
 - An API key with image generation permissions
@@ -28,6 +31,8 @@ tier on your OpenAI account. New accounts may need to wait a few minutes after
 adding credits for rate limits to propagate.
 
 ## Installation
+
+The extension installs from the swamp registry.
 
 ```bash
 swamp extension pull @dougschaefer/openai-image
@@ -58,7 +63,14 @@ swamp model create @dougschaefer/openai-image image-gen \
 
 ## Usage
 
+The examples below assume the `image-gen` instance from the setup section and
+walk through generating, editing and listing models, then cover the optional
+output fields and how model selection and lifecycle checks work.
+
 ### Generate an Image
+
+A generate call needs only a prompt; here the size and quality are set
+explicitly to the generate defaults so the request reads clearly.
 
 ```bash
 swamp model method run image-gen generate --input '{
@@ -198,6 +210,9 @@ swamp data query 'model("image-gen") && name == "image-models"' --select content
 
 ## Methods
 
+The model exposes three methods, two of which make billed requests and one that
+only reads model metadata.
+
 | Method            | Description                                                          |
 | ----------------- | -------------------------------------------------------------------- |
 | `generate`        | Create an image from a text prompt                                   |
@@ -216,9 +231,9 @@ batches rather than relying on figures here.
 
 ## Quality and Testing
 
-This extension has been tested against the OpenAI API in a production
-integration lab. The maintainer is solely responsible for this integration.
-OpenAI does not provide direct support for third-party swamp extensions.
+I have tested this extension against the OpenAI API in a production integration
+lab, and I am solely responsible for this integration, as OpenAI does not
+provide direct support for third-party swamp extensions.
 
 ## License
 
